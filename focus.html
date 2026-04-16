@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Mode - Focus</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="focus">
+    <main class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html">Focus</a>
+        <nav class="nav">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link is-active" href="focus.html">Focus</a>
+          <a class="nav-link" href="drift.html">Drift</a>
+          <a class="nav-link" href="notes.html">Notes</a>
+        </nav>
+      </aside>
+
+      <section class="page">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Focus</p>
+            <h1>One timer. One task.</h1>
+          </div>
+          <div class="header-tools">
+            <button id="themeToggle" class="icon-toggle" type="button" aria-label="Toggle theme">
+              <span class="icon-toggle__glyph" aria-hidden="true"></span>
+              <span id="themeToggleLabel" class="sr-only">Dark mode</span>
+            </button>
+            <button id="resetDay" class="button ghost">Reset day</button>
+          </div>
+        </header>
+
+        <article class="panel focus-layout fill-panel">
+          <div class="focus-stack">
+            <label class="field">
+              <span>Task</span>
+              <input id="intentInput" type="text" maxlength="120" placeholder="What deserves this block?" />
+            </label>
+
+            <div class="inline-fields">
+              <label class="field small-field">
+                <span>Focus</span>
+                <input id="focusMinutes" type="number" min="10" max="90" step="5" value="25" />
+              </label>
+              <label class="field small-field">
+                <span>Break</span>
+                <input id="breakMinutes" type="number" min="3" max="30" step="1" value="5" />
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button id="startFocus" class="button solid">Start focus</button>
+              <button id="pauseTimer" class="button ghost">Pause</button>
+              <button id="skipPhase" class="button ghost">Skip</button>
+            </div>
+
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Ritual</p>
+                <h3>Before starting</h3>
+              </div>
+            </div>
+            <div id="ritualList" class="list compact-list"></div>
+          </div>
+
+          <div class="timer-panel">
+            <div class="timer-face">
+              <svg viewBox="0 0 120 120" class="progress-ring" aria-hidden="true">
+                <circle cx="60" cy="60" r="52"></circle>
+                <circle id="progressCircle" class="progress-ring__value" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="timer-copy">
+                <span class="eyebrow timer-kicker" id="timerLabel">Focus block</span>
+                <strong id="timerDisplay">25:00</strong>
+                <span id="timerSubtext" class="muted">Quiet work, clear boundaries.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <template id="ritualItemTemplate">
+      <label class="list-item checkbox-item">
+        <input type="checkbox" />
+        <span></span>
+      </label>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>

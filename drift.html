@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Mode - Drift</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="drift">
+    <main class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html">Focus</a>
+        <nav class="nav">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="focus.html">Focus</a>
+          <a class="nav-link is-active" href="drift.html">Drift</a>
+          <a class="nav-link" href="notes.html">Notes</a>
+        </nav>
+      </aside>
+
+      <section class="page">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Drift</p>
+            <h1>Track the leak honestly.</h1>
+          </div>
+          <div class="header-tools">
+            <button id="themeToggle" class="icon-toggle" type="button" aria-label="Toggle theme">
+              <span class="icon-toggle__glyph" aria-hidden="true"></span>
+              <span id="themeToggleLabel" class="sr-only">Dark mode</span>
+            </button>
+            <div class="header-meta">
+              <span id="wasteLiveState">Idle</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="grid two-up">
+          <article class="panel hero-panel">
+            <p class="eyebrow">Today</p>
+            <h2 id="wastedToday">00m</h2>
+            <p class="muted">Time wasted today</p>
+          </article>
+          <article class="panel hero-panel">
+            <p class="eyebrow">Live</p>
+            <h2 id="wasteClock">00:00</h2>
+            <p class="muted">Current drift timer</p>
+          </article>
+        </section>
+
+        <article class="panel narrow-panel">
+          <label class="field">
+            <span>Reason</span>
+            <input id="wasteReason" type="text" maxlength="80" placeholder="What pulled you away?" />
+          </label>
+          <div class="button-row">
+            <button id="toggleWaste" class="button solid">Start wasting time</button>
+            <button id="addWasteEntry" class="button ghost">Add manual entry</button>
+          </div>
+        </article>
+
+        <article class="panel fill-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Log</p>
+              <h3>Recent entries</h3>
+            </div>
+          </div>
+          <div id="wasteLog" class="list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

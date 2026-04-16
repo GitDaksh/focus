@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Mode</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="home">
+    <main class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html">Focus</a>
+        <nav class="nav">
+          <a class="nav-link is-active" href="index.html">Home</a>
+          <a class="nav-link" href="focus.html">Focus</a>
+          <a class="nav-link" href="drift.html">Drift</a>
+          <a class="nav-link" href="notes.html">Notes</a>
+        </nav>
+      </aside>
+
+      <section class="page">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h1>Minimal focus, separated properly.</h1>
+          </div>
+          <div class="header-tools">
+            <button id="themeToggle" class="icon-toggle" type="button" aria-label="Toggle theme">
+              <span class="icon-toggle__glyph" aria-hidden="true"></span>
+              <span id="themeToggleLabel" class="sr-only">Dark mode</span>
+            </button>
+            <div class="header-meta">
+              <span id="clockNow">00:00</span>
+              <small id="dateNow">Loading...</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="grid two-up">
+          <article class="panel hero-panel">
+            <p class="eyebrow">Status</p>
+            <h2 id="modeLabel">Ready</h2>
+            <p id="modeHint" class="muted">Set one clear target and begin.</p>
+          </article>
+          <article class="panel hero-panel">
+            <p class="eyebrow">Today</p>
+            <h2 id="wastedToday">00m</h2>
+            <p class="muted">Time wasted today</p>
+          </article>
+        </section>
+
+        <section class="grid metrics-grid">
+          <article class="panel metric">
+            <span>Focused</span>
+            <strong id="focusedMinutes">00m</strong>
+          </article>
+          <article class="panel metric">
+            <span>Attention</span>
+            <strong id="attentionScore">100</strong>
+          </article>
+          <article class="panel metric">
+            <span>Sessions</span>
+            <strong id="sessionsCompleted">0</strong>
+          </article>
+          <article class="panel metric">
+            <span>Breaks</span>
+            <strong id="breaksCompleted">0</strong>
+          </article>
+          <article class="panel metric">
+            <span>Streak</span>
+            <strong id="streakCount">0 days</strong>
+          </article>
+        </section>
+
+        <article class="panel fill-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Timeline</p>
+              <h3>Today</h3>
+            </div>
+            <a class="text-link" href="focus.html">Go to focus</a>
+          </div>
+          <div id="sessionTimeline" class="list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Mode - Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="notes">
+    <main class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html">Focus</a>
+        <nav class="nav">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="focus.html">Focus</a>
+          <a class="nav-link" href="drift.html">Drift</a>
+          <a class="nav-link is-active" href="notes.html">Notes</a>
+        </nav>
+      </aside>
+
+      <section class="page">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Notes</p>
+            <h1>One quiet place for loose thoughts.</h1>
+          </div>
+          <div class="header-tools">
+            <button id="themeToggle" class="icon-toggle" type="button" aria-label="Toggle theme">
+              <span class="icon-toggle__glyph" aria-hidden="true"></span>
+              <span id="themeToggleLabel" class="sr-only">Dark mode</span>
+            </button>
+          </div>
+        </header>
+
+        <article class="panel note-toolbar">
+          <label class="field note-title-field">
+            <span>Title</span>
+            <input id="noteTitle" type="text" maxlength="80" placeholder="Untitled note" />
+          </label>
+          <div class="toolbar-actions">
+            <button id="saveNotes" class="button solid">Save note</button>
+            <button id="clearNotes" class="button ghost">Clear</button>
+          </div>
+          <div class="note-meta">
+            <span id="noteSaveStatus" class="muted">Not saved yet</span>
+            <span id="noteWordCount" class="muted">0 words</span>
+          </div>
+        </article>
+
+        <article class="panel quick-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Quick Start</p>
+              <h3>Use a structure</h3>
+            </div>
+          </div>
+          <div class="template-row">
+            <button class="button ghost template-button" data-template="brain-dump">Brain dump</button>
+            <button class="button ghost template-button" data-template="meeting">Meeting</button>
+            <button class="button ghost template-button" data-template="review">Review</button>
+          </div>
+        </article>
+
+        <article class="panel fill-panel note-editor-panel">
+          <label class="field">
+            <span>Body</span>
+            <textarea
+              id="sessionNotes"
+              rows="18"
+              placeholder="Capture blockers, next steps, or whatever your future self should see first."
+            ></textarea>
+          </label>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
